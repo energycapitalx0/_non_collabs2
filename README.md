@@ -23,6 +23,46 @@
 
 > **Practical companion: [PentestingChecklist](https://checklist.m14r41.in/).** This project is the knowledge base. The checklist is the hands-on, tick-as-you-go companion. A structured checklist across 23 platforms (web, API, mobile, cloud, AD and more) with progress tracking, notes, and export. Use them side by side.
 
+## Agent Skill
+
+Install a portable [Agent Skill](https://github.com/vercel-labs/skills) to use this knowledge base from Cursor and other coding agents. It grounds answers in PentestingEverything Markdown, builds scoped checklists, and drafts evidence-based notes for **authorized** assessments only.
+
+**Install (project-local):**
+
+```bash
+npx skills add m14r41/PentestingEverything --skill pentesting-everything
+```
+
+**Install globally** (available across projects):
+
+```bash
+npx skills add m14r41/PentestingEverything --skill pentesting-everything --global
+```
+
+**Target a specific client** (examples):
+
+```bash
+npx skills add m14r41/PentestingEverything --skill pentesting-everything --agent cursor
+npx skills add m14r41/PentestingEverything --skill pentesting-everything --agent claude-code
+```
+
+**List without installing:**
+
+```bash
+npx skills add m14r41/PentestingEverything --list
+```
+
+Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r41/PentestingEverything/tree/main/.agents/skills/pentesting-everything).
+
+Example prompts after install:
+
+- "Using PentestingEverything, build an authorized API assessment checklist for our staging OpenAPI app (BOLA, authentication, rate limits)."
+- "From the Web Application Pentesting notes, draft a safe SSRF test plan for `lab.example` with placeholders and evidence steps."
+- "Map this engagement to the right repo folders and cite the Markdown you used."
+
+Lawful, ethical use only. The skill does not grant authorization to test systems; confirm scope and rules of engagement before active testing.
+
+
 <details>
 <summary><b>Upcoming New Resources soon!</b></summary>
 
