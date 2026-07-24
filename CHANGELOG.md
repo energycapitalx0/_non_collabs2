@@ -2,6 +2,22 @@
 
 All notable changes to PentestingEverything are documented here.
 
+## v2.1.0
+
+### Added
+
+- **Agent Skill**: a portable Agent Skill at
+  [`.agents/skills/pentesting-everything/`](.agents/skills/pentesting-everything/)
+  brings the full knowledge base — all 23 domains, 118 documentation pages, and 104
+  reference PDFs — into Cursor, Claude Code, and other coding agents. Install with
+  `npx skills add m14r41/PentestingEverything --skill pentesting-everything`.
+- Routes agents to exact repo paths and dedicated command cheat sheets (Mass
+  Assignment, Secret Scanning, Subdomain Takeover, Service Enumeration, WPA
+  Cracking, and more) instead of paraphrasing.
+- Gated for safe autonomous use: authorization confirmed before active testing, a
+  false-positive check before any finding is drafted, CVSS-ready finding
+  templates, and rate-limit-aware pacing for unattended runs.
+
 ## v2.0.0
 
 ### From a raw repository to a structured knowledge base
