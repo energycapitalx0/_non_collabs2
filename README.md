@@ -259,6 +259,7 @@ Your ideas, suggestions, and contributions are always welcome!
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/shps951023"><img src="https://avatars.githubusercontent.com/u/12729184?v=4?s=100" width="100px;" alt="Wei Lin"/><br /><sub><b>Wei Lin</b></sub></a><br /><a href="#translation-shps951023" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Spottie97"><img src="https://avatars.githubusercontent.com/u/65610257?v=4?s=100" width="100px;" alt="Reinhardt Erasmus"/><br /><sub><b>Reinhardt Erasmus</b></sub></a><br /><a href="https://github.com/m14r41/PentestingEverything/commits?author=Spottie97" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
