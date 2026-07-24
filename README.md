@@ -239,7 +239,7 @@ Your ideas, suggestions, and contributions are always welcome!
 
 ## 2.1. Contributors
 
->I appreciate your interest in contributing! please read [Contribution Guidelines](https://github.com/m14r41/PentestingEverything/blob/master/CONTRIBUTING.md).
+>I appreciate your interest in contributing! please read [Contribution Guidelines](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md).
 
 >A heartfelt thanks to the amazing individuals for their contributions to this project. You can view  [emoji key](https://allcontributors.org/docs/en/emoji-key) to see the various ways you can contribute!
 
