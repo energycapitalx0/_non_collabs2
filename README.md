@@ -27,6 +27,8 @@
 
 Install a portable [Agent Skill](https://github.com/vercel-labs/skills) to use this knowledge base from Cursor and other coding agents. It grounds answers in PentestingEverything Markdown, builds scoped checklists, and drafts evidence-based notes for **authorized** assessments only.
 
+**Who it's for:** bug hunters, security testers, and penetration testers running real engagements through an agent, not just browsing static docs. Ground rules keep autonomous use safe: authorization is confirmed before active testing, high-impact actions are gated, findings pass a false-positive check before being drafted, and automated requests are paced to respect program rate limits.
+
 **Install (project-local):**
 
 ```bash
