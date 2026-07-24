@@ -56,13 +56,6 @@ npx skills add m14r41/PentestingEverything --list
 
 Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r41/PentestingEverything/tree/main/.agents/skills/pentesting-everything).
 
-Example prompts after install:
-
-- "Using PentestingEverything, build an authorized API assessment checklist for our staging OpenAPI app (BOLA, authentication, rate limits)."
-- "From the Web Application Pentesting notes, draft a safe SSRF test plan for `lab.example` with placeholders and evidence steps."
-- "Map this engagement to the right repo folders and cite the Markdown you used."
-
-Lawful, ethical use only. The skill does not grant authorization to test systems; confirm scope and rules of engagement before active testing.
 
 
 <details>
