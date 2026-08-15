@@ -1,9 +1,9 @@
-name: Update Repository Activity
+name: Repository Activity
 
 on:
-  push:
-    branches:
-      - main
+  schedule:
+    - cron: "0 0 1,11,21 * *"
+
   workflow_dispatch:
 
 permissions:
@@ -11,16 +11,16 @@ permissions:
   pull-requests: write
 
 jobs:
-  update-activity:
+  activity:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
           fetch-depth: 100
 
-      - name: Generate activity table
+      - name: Generate activity
         env:
           REPO: ${{ github.repository }}
         run: |
@@ -40,26 +40,15 @@ jobs:
           repo = os.environ["REPO"]
           ist = ZoneInfo("Asia/Kolkata")
 
-          # Read README
-          with open("README.md", "r", encoding="utf-8") as f:
+          with open("README.md", encoding="utf-8") as f:
               original = f.read()
 
           start = original.find(START)
           end = original.find(END)
 
           if start == -1 or end == -1:
-              raise SystemExit(
-                  "ERROR: Activity markers were not found in README.md"
-              )
+              raise SystemExit("Activity markers not found")
 
-          if end < start:
-              raise SystemExit(
-                  "ERROR: Activity markers are in the wrong order."
-              )
-
-          # Get recent commits.
-          # Fetch enough commits so that the 20-entry
-          # daily-limited result can be populated.
           result = subprocess.run(
               [
                   "git",
@@ -72,7 +61,8 @@ jobs:
               check=True
           )
 
-          commits = []
+          daily_count = defaultdict(int)
+          selected = []
 
           for line in result.stdout.splitlines():
               sha, message, timestamp = line.split("\t", 2)
@@ -80,45 +70,32 @@ jobs:
               dt = datetime.fromisoformat(timestamp)
               dt = dt.astimezone(ist)
 
-              commits.append({
-                  "sha": sha,
-                  "message": message.replace("|", "\\|").replace("\n", " "),
-                  "datetime": dt,
-                  "date": dt.date()
-              })
-
-          # Keep at most 5 commits per IST calendar day.
-          daily_count = defaultdict(int)
-          selected = []
-
-          for commit in commits:
-              day = commit["date"]
+              day = dt.date()
 
               if daily_count[day] >= MAX_PER_DAY:
                   continue
 
-              selected.append(commit)
+              selected.append(
+                  (
+                      sha,
+                      message.replace("|", "\\|"),
+                      dt
+                  )
+              )
+
               daily_count[day] += 1
 
               if len(selected) >= MAX_TOTAL:
                   break
 
-          # Generate table rows
           rows = []
 
-          for commit in selected:
-              dt = commit["datetime"]
-
-              formatted = dt.strftime(
-                  "%d %b %Y · %H:%M IST"
-              )
-
+          for sha, message, dt in selected:
               rows.append(
-                  f"| {formatted} | "
-                  f"{commit['message']} | "
-                  f"[`{commit['sha'][:7]}`]"
-                  f"(https://github.com/{repo}/commit/"
-                  f"{commit['sha']}) |"
+                  f"| {dt.strftime('%d %b %Y · %H:%M IST')} | "
+                  f"{message} | "
+                  f"[`{sha[:7]}`]"
+                  f"(https://github.com/{repo}/commit/{sha}) |"
               )
 
           table = (
@@ -127,7 +104,7 @@ jobs:
               + "\n".join(rows)
           )
 
-          activity_section = (
+          section = (
               START
               + "\n"
               + table
@@ -135,27 +112,16 @@ jobs:
               + END
           )
 
-          # Replace ONLY the activity section.
           updated = (
               original[:start]
-              + activity_section
+              + section
               + original[end + len(END):]
           )
 
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(updated)
 
-          print(
-              f"Generated {len(selected)} activity entries."
-          )
-
-          print(
-              f"Maximum per day: {MAX_PER_DAY}"
-          )
-
-          print(
-              f"Maximum total: {MAX_TOTAL}"
-          )
+          print(f"Generated {len(selected)} activities")
           PY
 
       - name: Safety check
@@ -173,73 +139,44 @@ jobs:
               check=True
           ).stdout
 
-          with open(
-              "README.md",
-              "r",
-              encoding="utf-8"
-          ) as f:
+          with open("README.md", encoding="utf-8") as f:
               new = f.read()
 
-          def outside_activity(text):
+          def outside(text):
               start = text.find(START)
               end = text.find(END)
 
               if start == -1 or end == -1:
-                  raise SystemExit(
-                      "ERROR: Activity markers missing."
-                  )
+                  raise SystemExit("Activity markers missing")
 
-              return (
-                  text[:start]
-                  + text[end + len(END):]
+              return text[:start] + text[end + len(END):]
+
+          if outside(old) != outside(new):
+              raise SystemExit(
+                  "README content outside activity section changed"
               )
 
-          old_outside = outside_activity(old)
-          new_outside = outside_activity(new)
+          print("Safety check passed")
 
-          if old_outside != new_outside:
-              print(
-                  "ERROR: Content outside the activity "
-                  "section changed."
-              )
-              raise SystemExit(1)
-
-          print(
-              "Safety check passed."
-          )
-          print(
-              "Only the activity section changed."
-          )
           PY
 
-      - name: Create or update Pull Request
+      - name: Create or update activity PR
         uses: peter-evans/create-pull-request@v8
         with:
           branch: automation/repository-activity
           base: main
-          delete-branch: true
+          delete-branch: false
           title: "docs: update repository activity"
           commit-message: "docs: update repository activity"
           body: |
-            ## Repository Activity Update
+            ## Repository Activity
 
-            This automated PR updates only the
-            Repository Activity section.
+            Automated update of the README activity section.
 
-            ### Display rules
-
-            - Maximum 20 activities total
-            - Maximum 5 activities per IST calendar day
-            - Newest activities appear first
-            - Previous days fill remaining slots
-            - Commit hashes link to GitHub commits
-
-            ### Safety
-
-            The workflow verifies that no content outside
-            the activity section has changed.
-
-            Please review and merge.
+            - Maximum 20 entries
+            - Maximum 5 entries per IST day
+            - Only the activity section is modified
+            - Deployment is completely separate
           labels: |
             documentation
             automated
