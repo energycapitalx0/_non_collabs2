@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 20
 
-      - name: Generate activity log
+      - name: Generate activity section
         env:
           REPO: ${{ github.repository }}
         run: |
@@ -34,6 +34,22 @@ jobs:
           END = "<!--END_SECTION:activity-->"
 
           repo = os.environ["REPO"]
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              original = f.read()
+
+          start = original.find(START)
+          end = original.find(END)
+
+          if start == -1 or end == -1:
+              raise SystemExit(
+                  "ERROR: Activity markers were not found in README.md"
+              )
+
+          if end < start:
+              raise SystemExit(
+                  "ERROR: Activity markers are in the wrong order."
+              )
 
           result = subprocess.run(
               [
@@ -64,7 +80,7 @@ jobs:
                   f"(https://github.com/{repo}/commit/{sha})"
               )
 
-          activity_block = (
+          activity_section = (
               START
               + "\n"
               + "\n".join(activities)
@@ -72,30 +88,91 @@ jobs:
               + END
           )
 
-          with open("README.md", "r", encoding="utf-8") as f:
-              readme = f.read()
-
-          start = readme.find(START)
-          end = readme.find(END)
-
-          if start == -1 or end == -1:
-              raise SystemExit(
-                  "ERROR: Activity markers not found in README.md"
-              )
-
-          end += len(END)
-
-          new_readme = (
-              readme[:start]
-              + activity_block
-              + readme[end:]
+          updated = (
+              original[:start]
+              + activity_section
+              + original[end + len(END):]
           )
 
           with open("README.md", "w", encoding="utf-8") as f:
-              f.write(new_readme)
+              f.write(updated)
 
-          print("Activity log generated successfully.")
-          print(f"Activities: {len(activities)}")
+          print("Activity section updated.")
+          print(f"Entries generated: {len(activities)}")
+          PY
+
+      - name: Safety check
+        run: |
+          git diff -- README.md
+
+          echo ""
+          echo "Checking that only the activity section changed..."
+
+          python3 <<'PY'
+          import subprocess
+
+          START = "<!--START_SECTION:activity-->"
+          END = "<!--END_SECTION:activity-->"
+
+          diff = subprocess.run(
+              ["git", "diff", "--unified=0", "--", "README.md"],
+              capture_output=True,
+              text=True,
+              check=True
+          ).stdout
+
+          if not diff.strip():
+              print("No changes detected.")
+              raise SystemExit(0)
+
+          # Get changed README lines.
+          changed_lines = []
+
+          for line in diff.splitlines():
+              if line.startswith("+++ ") or line.startswith("--- "):
+                  continue
+
+              if line.startswith("+") or line.startswith("-"):
+                  changed_lines.append(line[1:])
+
+          # Reconstruct the affected area from the diff.
+          # The generated activity must be the only content being changed.
+          old_text = subprocess.run(
+              ["git", "show", "HEAD:README.md"],
+              capture_output=True,
+              text=True,
+              check=True
+          ).stdout
+
+          new_text = open(
+              "README.md",
+              "r",
+              encoding="utf-8"
+          ).read()
+
+          def outside_activity(text):
+              start = text.find(START)
+              end = text.find(END)
+
+              if start == -1 or end == -1:
+                  raise SystemExit(
+                      "ERROR: Activity markers missing."
+                  )
+
+              return text[:start] + text[end + len(END):]
+
+          old_outside = outside_activity(old_text)
+          new_outside = outside_activity(new_text)
+
+          if old_outside != new_outside:
+              print(
+                  "ERROR: README content outside the activity section changed."
+              )
+              raise SystemExit(1)
+
+          print(
+              "Safety check passed: only the activity section changed."
+          )
           PY
 
       - name: Create Pull Request
@@ -109,13 +186,13 @@ jobs:
           body: |
             ## Repository Activity Update
 
-            This automated PR updates the Repository Activity section
-            in the README with the latest 10 repository commits.
+            This automated PR updates only the
+            `Repository Activity` section of the README.
 
-            - Automatically generated
-            - Shows commit date and time in IST
-            - Includes links to individual commits
-            - Keeps only the latest 10 activities
+            - Latest 10 commits
+            - IST timestamps
+            - Clickable commit references
+            - No other README content is modified
 
             Please review and merge.
           labels: |
