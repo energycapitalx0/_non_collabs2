@@ -266,7 +266,7 @@ Your ideas, suggestions, and contributions are always welcome!
 
 ## 2.2. Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=m14r41/PentestingEverything&type=Timeline)](https://star-history.com/#m14r41/PentestingEverything&Timeline)
+[![Star History Chart](https://star-history.dera.page/svg?repos=m14r41/PentestingEverything&type=Timeline)](https://star-history.dera.page/#m14r41/PentestingEverything&Timeline)
 
 
 
