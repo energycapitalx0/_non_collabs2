@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 20
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
 
       - name: Generate activity log
         env:
@@ -58,12 +58,10 @@ jobs:
               date = dt.strftime("%d %b %Y")
               time = dt.strftime("%H:%M IST")
 
-              short_sha = sha[:7]
-
               activities.append(
                   f"- **{date} · {time}** — "
                   f"{message} "
-                  f"[`{short_sha}`]"
+                  f"[`{sha[:7]}`]"
                   f"(https://github.com/{repo}/commit/{sha})"
               )
 
@@ -83,7 +81,7 @@ jobs:
 
           if start == -1 or end == -1:
               raise SystemExit(
-                  "ERROR: Activity markers were not found in README.md"
+                  "ERROR: Activity markers not found in README.md"
               )
 
           end += len(END)
@@ -101,9 +99,7 @@ jobs:
           print(f"Activities: {len(activities)}")
           PY
 
-      - name: Commit and push README
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -111,10 +107,12 @@ jobs:
           git add README.md
 
           if git diff --cached --quiet; then
-            echo "No README changes required."
+            echo "No changes to README."
             exit 0
           fi
 
           git commit -m "docs: update repository activity"
 
+      - name: Push README
+        run: |
           git push origin HEAD:main
