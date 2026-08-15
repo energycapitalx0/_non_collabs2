@@ -2,32 +2,66 @@
 
 # PentestingEverything
 
-**A complete, searchable penetration-testing knowledge base across 23 security domains.**
+**A practical penetration testing knowledge base and companion.**
 
 ### Live website: **[pentesting.m14r41.in](https://pentesting.m14r41.in)**
 
 [Live Website](https://pentesting.m14r41.in) · [PentestingChecklist](https://checklist.m14r41.in) · [Contribute](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md) · [Report an Issue](https://github.com/m14r41/PentestingEverything/issues)
 
-![License](https://img.shields.io/github/license/m14r41/PentestingEverything?style=flat-square)
-![Stars](https://img.shields.io/github/stars/m14r41/PentestingEverything?style=flat-square)
-![Forks](https://img.shields.io/github/forks/m14r41/PentestingEverything?style=flat-square)
-![Last commit](https://img.shields.io/github/last-commit/m14r41/PentestingEverything?style=flat-square)
 
 </div>
 
-> Read it online at **[pentesting.m14r41.in](https://pentesting.m14r41.in)**: fully searchable, with 108 documentation pages, 104 reference PDFs, and 212+ topics across 23 domains. The website turns this repository into a fast, structured, and readable knowledge base.
+> Resource accross 23 domain with 108 documentation pages, 104 reference PDFs, and 212+. The website turns this repository into a fast, structured, and knowledge base.
 
-> New in v2.0.0: the project is now a full website with instant full-text search, a filterable reference PDF library, learning paths for common engagements, and a companion checklist at [checklist.m14r41.in](https://checklist.m14r41.in). Full notes in the [changelog](CHANGELOG.md).
 
-**[PentestingEverything](https://pentesting.m14r41.in/)** is an open-source, comprehensive penetration-testing knowledge base. It brings together methodology, checklists, payloads, commands, and field-tested references across 23 domains: web, API, mobile, network, cloud, Active Directory, OSINT, and more. The goal is simple: give you the concise, practical knowledge to assess any target, from scoping an engagement to hunting a specific vulnerability class to writing the report.
+<details>
+<summary><b>Upcoming New Resources</b></summary>
 
-> **Practical companion: [PentestingChecklist](https://checklist.m14r41.in/).** This project is the knowledge base. The checklist is the hands-on, tick-as-you-go companion. A structured checklist across 23 platforms (web, API, mobile, cloud, AD and more) with progress tracking, notes, and export. Use them side by side.
+```python
+Your ideas, suggestions, and contributions are always welcome!
+```
+
+- [ ] **New Module:** Agentic Testing — Leveraging AI agents in penetration testing with Claude, GPT, Ollama, and other AI models.
+
+</details>
+
+<details>
+<summary><b>Recently Updated Content : 2026</b></summary>
+
+- [x] iOS Pentesting Module  
+- [x] Android Pentesting  
+- [x] API Pentesting Module  
+- [x] SAST / Source Code Review  
+- [x] DevSecOps & SCA  
+- [x] Thick Client Pentesting  
+- [x] OWASP Top 10:2025 Web Application  
+- [x] Threat Modeling, Design Review, Idea Review, Architecture Review  
+- [x] New Module : LLMs OWASP Top 10  
+- [x] New Module : MCP Pentesting  
+- [x] New Module : Firewall (In progress)  
+
+</details>
+
+<details>
+<summary><b>Improvements and Advanced Techniques</b></summary>
+
+- I will keep updating this section with new improvements, advanced techniques, and practical additions.
+
+</details>
+
+
+
+
+
 
 ## Agent Skill
+> Install a portable [Agent Skill](https://github.com/vercel-labs/skills) to use this knowledge base from Cursor, Claude and other agents for Agentic testing, Secure Coding and knowledgebase.
 
-Install a portable [Agent Skill](https://github.com/vercel-labs/skills) to use this knowledge base from Cursor and other coding agents. It grounds answers in PentestingEverything Markdown, builds scoped checklists, and drafts evidence-based notes for **authorized** assessments only.
 
-**Who it's for:** bug hunters, security testers, and penetration testers running real engagements through an agent, not just browsing static docs. Ground rules keep autonomous use safe: authorization is confirmed before active testing, high-impact actions are gated, findings pass a false-positive check before being drafted, and automated requests are paced to respect program rate limits.
+<details>
+<summary><strong>Agent Skill</strong></summary>
+
+>**Who it's for:** bug hunters, security testers, and penetration testers running real engagements through an agent, not just browsing static docs. Ground rules keep autonomous use safe: authorization is confirmed before active testing, high-impact actions are gated, findings pass a false-positive check before being drafted, and automated requests are paced to respect program rate limits.
 
 **Install (project-local):**
 
@@ -56,59 +90,7 @@ npx skills add m14r41/PentestingEverything --list
 
 Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r41/PentestingEverything/tree/main/.agents/skills/pentesting-everything).
 
-
-
-<details>
-<summary><b>Upcoming New Resources soon!</b></summary>
-
-```python
-Your ideas, suggestions, and contributions are always welcome!
-```
-
-- [ ] **New Module:** Leveraging AI in Pentesting  
-
 </details>
-
-<details>
-<summary><b>Recently Updated Content : 2026</b></summary>
-
-- [x] iOS Pentesting Module  
-- [x] Android Pentesting  
-- [x] API Pentesting Module  
-- [x] SAST / Source Code Review  
-- [x] DevSecOps & SCA  
-- [x] Thick Client Pentesting  
-- [x] OWASP Top 10:2025 Web Application  
-- [x] Threat Modeling, Design Review, Idea Review, Architecture Review  
-- [x] New Module : LLMs OWASP Top 10  
-- [x] New Module : MCP Pentesting  
-- [x] New Module : Firewall (In progress)  
-
-</details>
-
-<details>
-<summary><b> Improvements and advance technique</b></summary>
-
-- [ ] More methods for SSL Pinning bypass and exploitation  
-- [ ] Intercepting mobile TCP traffic using iptables and invisible proxying  
-- [ ] Comprehensive enumeration with Frida and object analysis  
-  *(Local Storage, Classes, Methods, Activities, Services, Intents, Receivers, etc.)*  
-- [ ] Exploiting Android components using ADB and Drozer  
-- [ ] Advanced SAST beyond MobSF  
-
-</details>
-
-
-<details>
-<summary><b> Currently Exploring & Seeking Collaboration </b></summary>
- 
-> Contributions and knowledge sharing are welcome from professionals experienced in Cloud and Enterprise Infrastructure Pentesting.
-
-- Cloud Pentesting  
-- Enterprise Pentesting (Network, Firewall, WiFi & Configuration Review)
-
-</details>
-
 
 
 <div align="right">
@@ -142,6 +124,8 @@ Your ideas, suggestions, and contributions are always welcome!
 </div>
 
     
+---
+
 ## 0.1. Table of Contents
 
 
