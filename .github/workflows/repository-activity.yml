@@ -18,7 +18,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 30
+          fetch-depth: 100
 
       - name: Generate activity table
         env:
@@ -27,14 +27,20 @@ jobs:
           python3 <<'PY'
           import os
           import subprocess
+          from collections import defaultdict
           from datetime import datetime
           from zoneinfo import ZoneInfo
 
           START = "<!--START_SECTION:activity-->"
           END = "<!--END_SECTION:activity-->"
 
-          repo = os.environ["REPO"]
+          MAX_TOTAL = 20
+          MAX_PER_DAY = 5
 
+          repo = os.environ["REPO"]
+          ist = ZoneInfo("Asia/Kolkata")
+
+          # Read README
           with open("README.md", "r", encoding="utf-8") as f:
               original = f.read()
 
@@ -51,11 +57,14 @@ jobs:
                   "ERROR: Activity markers are in the wrong order."
               )
 
+          # Get recent commits.
+          # Fetch enough commits so that the 20-entry
+          # daily-limited result can be populated.
           result = subprocess.run(
               [
                   "git",
                   "log",
-                  "-20",
+                  "-100",
                   "--pretty=format:%H%x09%s%x09%aI"
               ],
               capture_output=True,
@@ -63,27 +72,53 @@ jobs:
               check=True
           )
 
-          rows = []
+          commits = []
 
           for line in result.stdout.splitlines():
               sha, message, timestamp = line.split("\t", 2)
 
               dt = datetime.fromisoformat(timestamp)
-              dt = dt.astimezone(ZoneInfo("Asia/Kolkata"))
+              dt = dt.astimezone(ist)
 
-              formatted = dt.strftime("%d %b %Y · %H:%M IST")
+              commits.append({
+                  "sha": sha,
+                  "message": message.replace("|", "\\|").replace("\n", " "),
+                  "datetime": dt,
+                  "date": dt.date()
+              })
 
-              # Prevent Markdown tables from breaking
-              message = (
-                  message
-                  .replace("|", "\\|")
-                  .replace("\n", " ")
+          # Keep at most 5 commits per IST calendar day.
+          daily_count = defaultdict(int)
+          selected = []
+
+          for commit in commits:
+              day = commit["date"]
+
+              if daily_count[day] >= MAX_PER_DAY:
+                  continue
+
+              selected.append(commit)
+              daily_count[day] += 1
+
+              if len(selected) >= MAX_TOTAL:
+                  break
+
+          # Generate table rows
+          rows = []
+
+          for commit in selected:
+              dt = commit["datetime"]
+
+              formatted = dt.strftime(
+                  "%d %b %Y · %H:%M IST"
               )
 
               rows.append(
-                  f"| {formatted} | {message} | "
-                  f"[`{sha[:7]}`]"
-                  f"(https://github.com/{repo}/commit/{sha}) |"
+                  f"| {formatted} | "
+                  f"{commit['message']} | "
+                  f"[`{commit['sha'][:7]}`]"
+                  f"(https://github.com/{repo}/commit/"
+                  f"{commit['sha']}) |"
               )
 
           table = (
@@ -100,6 +135,7 @@ jobs:
               + END
           )
 
+          # Replace ONLY the activity section.
           updated = (
               original[:start]
               + activity_section
@@ -109,14 +145,21 @@ jobs:
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(updated)
 
-          print("Activity table generated successfully.")
-          print(f"Activities: {len(rows)}")
+          print(
+              f"Generated {len(selected)} activity entries."
+          )
+
+          print(
+              f"Maximum per day: {MAX_PER_DAY}"
+          )
+
+          print(
+              f"Maximum total: {MAX_TOTAL}"
+          )
           PY
 
       - name: Safety check
         run: |
-          echo "Checking README changes..."
-
           python3 <<'PY'
           import subprocess
 
@@ -130,7 +173,11 @@ jobs:
               check=True
           ).stdout
 
-          with open("README.md", "r", encoding="utf-8") as f:
+          with open(
+              "README.md",
+              "r",
+              encoding="utf-8"
+          ) as f:
               new = f.read()
 
           def outside_activity(text):
@@ -152,7 +199,8 @@ jobs:
 
           if old_outside != new_outside:
               print(
-                  "ERROR: Content outside the activity section changed."
+                  "ERROR: Content outside the activity "
+                  "section changed."
               )
               raise SystemExit(1)
 
@@ -160,7 +208,7 @@ jobs:
               "Safety check passed."
           )
           print(
-              "Only the Repository Activity section was modified."
+              "Only the activity section changed."
           )
           PY
 
@@ -176,15 +224,18 @@ jobs:
             ## Repository Activity Update
 
             This automated PR updates only the
-            Repository Activity section of the README.
+            Repository Activity section.
 
-            **Included:**
-            - Latest 20 repository commits
-            - Date and time in IST
-            - Clickable commit references
-            - Expandable README section
+            ### Display rules
 
-            **Safety:**
+            - Maximum 20 activities total
+            - Maximum 5 activities per IST calendar day
+            - Newest activities appear first
+            - Previous days fill remaining slots
+            - Commit hashes link to GitHub commits
+
+            ### Safety
+
             The workflow verifies that no content outside
             the activity section has changed.
 
