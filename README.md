@@ -1,17 +1,20 @@
-<div align="center">
 
-# PentestingEverything
+# PentestingEverything 
 
-**A practical penetration testing knowledge base and companion.**
 
-### Live website: **[pentesting.m14r41.in](https://pentesting.m14r41.in)**
 
+> Practical penetration testing knowledge base covering 23 security domains, with 108 documentation pages, 104 reference PDFs, and 212+ tools. Use the website to quickly explore methodologies, discover the right tools for each testing area, and access documentation and references all organized in one fast, structured, and easy-to-navigate place.
+
+
+
+<div align="left">
+
+
+### Live website:  
 [Live Website](https://pentesting.m14r41.in) · [PentestingChecklist](https://checklist.m14r41.in) · [Contribute](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md) · [Report an Issue](https://github.com/m14r41/PentestingEverything/issues)
 
 
 </div>
-
-> Resource accross 23 domain with 108 documentation pages, 104 reference PDFs, and 212+. The website turns this repository into a fast, structured, and knowledge base.
 
 
 <details>
@@ -50,16 +53,10 @@ Your ideas, suggestions, and contributions are always welcome!
 </details>
 
 
-
-
-
-
-## Agent Skill
-> Install a portable [Agent Skill](https://github.com/vercel-labs/skills) to use this knowledge base from Cursor, Claude and other agents for Agentic testing, Secure Coding and knowledgebase.
-
-
 <details>
 <summary><strong>Agent Skill</strong></summary>
+
+> Install a portable [Agent Skill](https://github.com/vercel-labs/skills) to use this knowledge base from Cursor, Claude and other agents for Agentic testing, Secure Coding and knowledgebase.
 
 >**Who it's for:** bug hunters, security testers, and penetration testers running real engagements through an agent, not just browsing static docs. Ground rules keep autonomous use safe: authorization is confirmed before active testing, high-impact actions are gated, findings pass a false-positive check before being drafted, and automated requests are paced to respect program rate limits.
 
@@ -91,6 +88,16 @@ npx skills add m14r41/PentestingEverything --list
 Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r41/PentestingEverything/tree/main/.agents/skills/pentesting-everything).
 
 </details>
+
+
+
+
+
+
+
+
+
+
 
 
 <div align="right">
