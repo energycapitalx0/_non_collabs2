@@ -17,7 +17,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 20
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate activity log
         env:
@@ -52,16 +53,15 @@ jobs:
               sha, message, timestamp = line.split("\t", 2)
 
               dt = datetime.fromisoformat(timestamp)
-              dt_ist = dt.astimezone(ZoneInfo("Asia/Kolkata"))
+              dt = dt.astimezone(ZoneInfo("Asia/Kolkata"))
 
-              formatted_date = dt_ist.strftime(
-                  "%d %b %Y · %H:%M IST"
-              )
+              date = dt.strftime("%d %b %Y")
+              time = dt.strftime("%H:%M IST")
 
               short_sha = sha[:7]
 
               activities.append(
-                  f"- **{formatted_date}** — "
+                  f"- **{date} · {time}** — "
                   f"{message} "
                   f"[`{short_sha}`]"
                   f"(https://github.com/{repo}/commit/{sha})"
@@ -83,7 +83,7 @@ jobs:
 
           if start == -1 or end == -1:
               raise SystemExit(
-                  "Activity markers not found in README.md"
+                  "ERROR: Activity markers were not found in README.md"
               )
 
           end += len(END)
@@ -96,9 +96,14 @@ jobs:
 
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(new_readme)
+
+          print("Activity log generated successfully.")
+          print(f"Activities: {len(activities)}")
           PY
 
-      - name: Commit updated README
+      - name: Commit and push README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -106,9 +111,10 @@ jobs:
           git add README.md
 
           if git diff --cached --quiet; then
-            echo "No README changes."
+            echo "No README changes required."
             exit 0
           fi
 
           git commit -m "docs: update repository activity"
-          git push
+
+          git push origin HEAD:main
