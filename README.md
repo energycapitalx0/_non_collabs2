@@ -1,21 +1,14 @@
 
 # PentestingEverything 
 
-
-
 > Practical penetration testing knowledge base covering 23 security domains, with 108 documentation pages, 104 reference PDFs, and 212+ tools. Use the website to quickly explore methodologies, discover the right tools for each testing area, and access documentation and references all organized in one fast, structured, and easy-to-navigate place.
 
-
-
 <div align="left">
-
 
 ### Live website:  
 [Live Website](https://pentesting.m14r41.in) · [PentestingChecklist](https://checklist.m14r41.in) · [Contribute](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md) · [Report an Issue](https://github.com/m14r41/PentestingEverything/issues)
 
-
 </div>
-
 
 <details>
 <summary><b>Upcoming New Resources</b></summary>
@@ -23,7 +16,6 @@
 ```python
 Your ideas, suggestions, and contributions are always welcome!
 ```
-
 - [ ] **New Module:** Agentic Testing — Leveraging AI agents in penetration testing with Claude, GPT, Ollama, and other AI models.
 
 </details>
@@ -91,15 +83,6 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 
 
 
-
-
-
-
-
-
-
-
-
 <div align="right">
   <details>
     <summary >Language</summary>
@@ -151,6 +134,20 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 | 11 | [Active Directory Pentesting](https://github.com/m14r41/PentestingEverything/tree/main/Active%20Directory%20Pentesting) | 23 | [Forensic](https://github.com/m14r41/PentestingEverything/tree/main/Forensic) |
 | 12 | [Infrastructure Security](https://github.com/m14r41/PentestingEverything/tree/main/Infrastucture%20Security) |  |  |
 
+
+---
+
+## Repository Activity
+
+<details>
+<summary><strong>Repository Activity</strong> — Latest 20 updates</summary>
+
+<br>
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
+</details>
 
 
 ---
@@ -220,14 +217,7 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 
 ---
 
-## Repository Activity
 
-> Latest updates and changes to PentestingEverything.
-
-<!--START_SECTION:activity-->
-<!--END_SECTION:activity-->
-
-> Showing the latest 10 repository activities. Updated automatically.
 
 
 ---
