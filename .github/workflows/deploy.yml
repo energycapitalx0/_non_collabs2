@@ -14,7 +14,7 @@ permissions:
 # One concurrent deployment; in-progress runs are allowed to finish.
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
