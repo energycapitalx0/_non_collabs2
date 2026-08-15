@@ -142,6 +142,7 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 <details>
 <summary><strong>Repository Activity</strong> — Latest 20 updates</summary>
 
+> Activity log is automatically updated every 15 days.
 <br>
 
 <!--START_SECTION:activity-->
