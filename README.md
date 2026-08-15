@@ -220,12 +220,23 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 
 ---
 
+## Repository Activity
+
+> Latest updates and changes to PentestingEverything.
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
+> Showing the latest 10 repository activities. Updated automatically.
+
+
+---
 
 ## 2.1. Contributors
 
->I appreciate your interest in contributing! please read [Contribution Guidelines](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md).
+> I appreciate your interest in contributing! please read [Contribution Guidelines](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md).
 
->A heartfelt thanks to the amazing individuals for their contributions to this project. You can view  [emoji key](https://allcontributors.org/docs/en/emoji-key) to see the various ways you can contribute!
+> A heartfelt thanks to the amazing individuals for their contributions to this project. You can view  [emoji key](https://allcontributors.org/docs/en/emoji-key) to see the various ways you can contribute!
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -258,14 +269,7 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 
 
 
-## Repository Activity
 
-> Latest updates and changes to PentestingEverything.
-
-<!--START_SECTION:activity-->
-<!--END_SECTION:activity-->
-
-> Showing the latest 10 repository activities. Updated automatically.
 
 
 ## 2.2. Star History
