@@ -21,21 +21,24 @@ jobs:
 
       - name: Generate activity log
         env:
-          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           python3 <<'PY'
-          import json
           import os
           import subprocess
           from datetime import datetime
+          from zoneinfo import ZoneInfo
 
           START = "<!--START_SECTION:activity-->"
           END = "<!--END_SECTION:activity-->"
 
-          # Get latest 10 commits
+          repo = os.environ["REPO"]
+
           result = subprocess.run(
               [
-                  "git", "log", "-10",
+                  "git",
+                  "log",
+                  "-10",
                   "--pretty=format:%H%x09%s%x09%aI"
               ],
               capture_output=True,
@@ -49,18 +52,28 @@ jobs:
               sha, message, timestamp = line.split("\t", 2)
 
               dt = datetime.fromisoformat(timestamp)
-              formatted_date = dt.strftime("%d %b %Y · %H:%M IST")
+              dt_ist = dt.astimezone(ZoneInfo("Asia/Kolkata"))
+
+              formatted_date = dt_ist.strftime(
+                  "%d %b %Y · %H:%M IST"
+              )
 
               short_sha = sha[:7]
 
               activities.append(
                   f"- **{formatted_date}** — "
                   f"{message} "
-                  f"[`{short_sha}`](https://github.com/"
-                  f"${{{{ github.repository }}}}/commit/{sha})"
+                  f"[`{short_sha}`]"
+                  f"(https://github.com/{repo}/commit/{sha})"
               )
 
-          activity_block = START + "\n" + "\n".join(activities) + "\n" + END
+          activity_block = (
+              START
+              + "\n"
+              + "\n".join(activities)
+              + "\n"
+              + END
+          )
 
           with open("README.md", "r", encoding="utf-8") as f:
               readme = f.read()
