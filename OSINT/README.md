@@ -174,8 +174,6 @@ OSINT (Open Source Intelligence) is the practice of collecting and analyzing pub
 ### **Cross-Reference Data**
 - [ ] Verify information from multiple sources to ensure accuracy.
 
-### **Source Reliability**
-- [ ] Assess the reliability and credibility of information sources.
 
 
 
