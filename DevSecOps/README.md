@@ -221,6 +221,7 @@ DevSecOps is an extension of the DevOps methodology that integrates security pra
 ### Container Security Tools
 
 - **Docker Security Scanning**: Tools integrated with Docker for scanning container images for vulnerabilities.
+- [Darkmoon](https://github.com/ASCIT31/Dark-Moon) - Open source (GPLv3) autonomous penetration testing platform: 50 specialist agents over MCP driving 50+ offensive tools across web, API, Active Directory, Kubernetes and cloud, with proof of exploitation and a privacy gateway that keeps real values off the model.
 - **Kubernetes Security**: Tools such as [Kube-bench](https://github.com/aquasecurity/kube-bench) and [Kube-hunter](https://github.com/aquasecurity/kube-hunter) for securing Kubernetes clusters.
 
 ## Vulnerability Labs
