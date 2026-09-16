@@ -9,6 +9,8 @@
 [Live Website](https://pentesting.m14r41.in) · [PentestingChecklist](https://checklist.m14r41.in) · [Contribute](https://github.com/m14r41/PentestingEverything/blob/main/CONTRIBUTING.md) · [Report an Issue](https://github.com/m14r41/PentestingEverything/issues)
 
 </div>
+<img width="2048" height="768" alt="pentestingEverything" src="https://github.com/user-attachments/assets/98d49530-f13f-4293-b8f6-48ac6d797b24" />
+
 
 <details>
 <summary><b>Upcoming New Resources</b></summary>
