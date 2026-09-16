@@ -47,5 +47,3 @@ controls** stand up to social-engineering attacks. The goal is to improve resili
 - **Recon:** theHarvester, Hunter.io, LinkedIn OSINT
 - **Infra:** look-alike domains, mail-auth checkers, TLS certificates
 
-Phishing assessments are powerful but sensitive, always prioritise consent, proportionality,
-and the dignity of the people being tested.

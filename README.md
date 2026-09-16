@@ -274,10 +274,7 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
   </tbody>
 </table>
 
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
 
-<!-- ALL-CONTRIBUTORS-LIST:END -->
 
 ---
 
