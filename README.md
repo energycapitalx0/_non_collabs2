@@ -134,7 +134,7 @@ Skill source: [`.agents/skills/pentesting-everything/`](https://github.com/m14r4
 | 9 | [Wi-Fi Pentesting](https://github.com/m14r41/PentestingEverything/tree/main/Wi-Fi%20Pentesting) | 21 | [Phishing Assessment](https://github.com/m14r41/PentestingEverything/tree/main/Phishing%20Assessment) |
 | 10 | [Firewall Penetration](https://github.com/m14r41/PentestingEverything/tree/main/Firewall%20Penetration) | 22 | [OSINT](https://github.com/m14r41/PentestingEverything/tree/main/OSINT) |
 | 11 | [Active Directory Pentesting](https://github.com/m14r41/PentestingEverything/tree/main/Active%20Directory%20Pentesting) | 23 | [Forensic](https://github.com/m14r41/PentestingEverything/tree/main/Forensic) |
-| 12 | [Infrastructure Security](https://github.com/m14r41/PentestingEverything/tree/main/Infrastucture%20Security) |  |  |
+| 12 | [Infrastructure Security](https://github.com/m14r41/PentestingEverything/tree/main/Infrastucture%20Security) | 24 | [A2A Security Assessment](https://github.com/m14r41/PentestingEverything/tree/main/A2A%20Security%20Assessment) |
 
 
 ---

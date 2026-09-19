@@ -18,6 +18,7 @@ const MAP: Record<string, LucideIcon> = {
   'Infrastucture Security': Building2,
   'LLM Security Assessment': Bot,
   'MCP Security Assessment': Bot,
+  'A2A Security Assessment': Bot,
   'Active Directory Pentesting': Server,
   'Container & Kubernetes  Assessment': Container,
   'IoT Pentesting': Cpu,
