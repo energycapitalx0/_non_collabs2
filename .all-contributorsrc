@@ -108,21 +108,21 @@
       ]
     },
     {
-      "login": "nobleqbit",
-      "name": "Rakesh Kulkarni",
-      "avatar_url": "https://avatars.githubusercontent.com/u/123358305?v=4",
-      "profile": "https://github.com/nobleqbit",
-      "contributions": [
-        "platform"
-      ]
-    },
-    {
       "login": "prithvee07",
       "name": "prithvee07",
       "avatar_url": "https://avatars.githubusercontent.com/u/34148852?v=4",
       "profile": "https://github.com/prithvee07",
       "contributions": [
         "review"
+      ]
+    },
+    {
+      "login": "nobleqbit",
+      "name": "Rakesh Kulkarni",
+      "avatar_url": "https://avatars.githubusercontent.com/u/123358305?v=4",
+      "profile": "https://github.com/nobleqbit",
+      "contributions": [
+        "platform"
       ]
     }
   ],
