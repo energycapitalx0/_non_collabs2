@@ -51,14 +51,9 @@ const EXCLUDE_FILES = new Set([
 // Polished display labels (display ONLY — folders on disk are never renamed).
 const LABEL_FIXES: Record<string, string> = {
   'Infrastucture Security': 'Infrastructure Security',
-  'Cheack Llist and Exploit': 'Checklist & Exploitation',
   'Artibtray Cookies Flag': 'Arbitrary Cookie Flags',
   'Outdate TLS Version': 'Outdated TLS Version',
   'Container & Kubernetes  Assessment': 'Container & Kubernetes Assessment',
-  'CheckList and methodology': 'Checklist & Methodology',
-  'Advance Hacking': 'Advanced Techniques',
-  'Basics Learn': 'Fundamentals',
-  'Learn Basics': 'Fundamentals',
 };
 
 // Top-level category ordering for a sensible learning flow. Unlisted → alphabetical after.

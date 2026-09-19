@@ -1,9 +1,9 @@
 {
   "stats": {
-    "docs": 108,
+    "docs": 121,
     "pdfs": 104,
     "categories": 23,
-    "topics": 212
+    "topics": 225
   },
   "categories": [
     {
@@ -26,7 +26,7 @@
       "key": "Secure Code Review",
       "label": "Secure Code Review",
       "slug": "/secure-code-review",
-      "docs": 6,
+      "docs": 12,
       "pdfs": 3,
       "platform": "Source Code"
     },
@@ -34,7 +34,7 @@
       "key": "Mobile Pentesting",
       "label": "Mobile Pentesting",
       "slug": "/mobile-pentesting",
-      "docs": 6,
+      "docs": 8,
       "pdfs": 3,
       "platform": "Mobile"
     },
@@ -42,7 +42,7 @@
       "key": "Thick Client Pentesting",
       "label": "Thick Client Pentesting",
       "slug": "/thick-client-pentesting",
-      "docs": 1,
+      "docs": 5,
       "pdfs": 1,
       "platform": "Desktop"
     },
@@ -58,7 +58,7 @@
       "key": "Network Pentesting",
       "label": "Network Pentesting",
       "slug": "/network-pentesting",
-      "docs": 3,
+      "docs": 4,
       "pdfs": 9,
       "platform": "Network"
     },
@@ -239,6 +239,18 @@
       "name": "Wei Lin",
       "avatar": "https://avatars.githubusercontent.com/u/12729184?v=4",
       "profile": "https://github.com/shps951023"
+    },
+    {
+      "login": "Spottie97",
+      "name": "Reinhardt Erasmus",
+      "avatar": "https://avatars.githubusercontent.com/u/65610257?v=4",
+      "profile": "https://github.com/Spottie97"
+    },
+    {
+      "login": "Dessalines39394",
+      "name": "Dessalines39394",
+      "avatar": "https://avatars.githubusercontent.com/u/245616256?v=4",
+      "profile": "https://github.com/Dessalines39394"
     }
   ],
   "pdfs": [
