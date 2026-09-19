@@ -106,6 +106,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "nobleqbit",
+      "name": "Rakesh Kulkarni",
+      "avatar_url": "https://avatars.githubusercontent.com/u/123358305?v=4",
+      "profile": "https://github.com/nobleqbit",
+      "contributions": [
+        "platform"
+      ]
     }
   ],
   "contributorsPerLine": 7,
