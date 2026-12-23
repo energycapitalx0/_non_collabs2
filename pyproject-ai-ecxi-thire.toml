@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-ecxi-thire"
+version = "1.0.0"
+description = "ai.ecxi.thire — ECXI rewrite of energycapitalx0/thire (Python + Solidity)"
+readme = "README-AI-ECXI-THIRE.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Energy Capital LLC" }]
+keywords = ["ecxi", "thire", "hitl", "draft-only"]
+
+[project.urls]
+Homepage = "https://github.com/energycapitalx0/_non_collabs2"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ai*"]
