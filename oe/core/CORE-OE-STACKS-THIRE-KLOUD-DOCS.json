@@ -1,0 +1,127 @@
+{
+  "object": "THIRE-KLOUD-DOCS-PENTEST-CORE-OE-STACKS",
+  "ts": "2026-12-25T15:11:21Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-THIRE-KLOUD-DOCS-PENTEST-WIRE-20261225",
+  "substrates": {
+    "thire": {
+      "url": "https://github.com/energycapitalx0/thire",
+      "plane": "https://github.com/energycapitalx0/thire/tree/main/PRODUCTIZATION-ECXI-THIRE",
+      "local": "/opt/data/github-energycapitalx0/thire",
+      "head": "1f1d5731ce6382dc02bb564f87191349df2f248e"
+    },
+    "kloud": {
+      "url": "https://github.com/energycapitalx0/kloud",
+      "local": "/opt/data/github-energycapitalx0/kloud",
+      "head": "02ac91f63ccd889e60e284c0f3c462200eda3b24"
+    },
+    "docs": {
+      "url": "https://github.com/energycapitalx0/docs",
+      "local": "/opt/data/github-energycapitalx0/docs",
+      "head": "2b7d3a0f256841c3b9c3196c997d6e3201e38ccc"
+    },
+    "non_collabs2_pentest": {
+      "url": "https://github.com/energycapitalx0/_non_collabs2",
+      "local": "/opt/data/github-energycapitalx0/_non_collabs2",
+      "head": "012d9ac3f5be88fa74a74fd92dfb83823a65e6ea"
+    }
+  },
+  "thire_plane": {
+    "object": "THIRE-PRODUCTIZATION-ECXI-THIRE-BIND",
+    "path": "PRODUCTIZATION-ECXI-THIRE",
+    "url": "https://github.com/energycapitalx0/thire/tree/main/PRODUCTIZATION-ECXI-THIRE",
+    "n_waves": 35,
+    "n_receipts": 35,
+    "latest_wave": "WAVE-0035.json",
+    "latest_receipt": "RECEIPT-THIRE-LONGITUDINAL-WAVE-0035.json",
+    "active_of_loops": true,
+    "head_at_wire": "1f1d5731ce6382dc02bb564f87191349df2f248e"
+  },
+  "pentest_trees_n": 24,
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "oe_class": "CORE",
+      "compose_project": "traefik",
+      "workdir": "/docker/traefik",
+      "containers": [
+        "traefik-traefik-1"
+      ],
+      "ecxibot_surface": "runtime_edge"
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "oe_class": "CORE",
+      "compose_project": "authentik-lqhe",
+      "workdir": "/docker/authentik-lqhe",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ],
+      "ecxibot_surface": "runtime_identity"
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "oe_class": "CORE",
+      "compose_project": "globexdata-appstack",
+      "workdir": "/srv/globexdata-appstack",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ],
+      "ecxibot_surface": "runtime_content"
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "oe_class": "CORE",
+      "compose_project": "perplexica-xlet",
+      "workdir": "/docker/perplexica-xlet",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "ecxibot_surface": "runtime_research"
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "live_probe": {
+    "host": "bigbro",
+    "up": {
+      "traefik": true,
+      "authentik-lqhe": true,
+      "globexdata-appstack": true,
+      "perplexica-xlet": true
+    },
+    "all_core_up": true,
+    "n_ps": 50
+  },
+  "stage": "S7j",
+  "law": "additive estate-bind on thire/kloud/docs/_non_collabs2; do NOT mutate thire engine/mcp/eval; kloud ai package bodies; docs mintlify core mdx; do NOT mutate upstream pentest domain trees \u2014 wire via index only",
+  "cap_suppress": true,
+  "hud_gateway_code": "LIVE",
+  "prior_planes": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
