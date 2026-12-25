@@ -1,0 +1,24 @@
+{
+  "object": "ECXIBOT-NON-COLLABS2-CORE-OE-BIND",
+  "ts": "2026-12-25T15:02:34Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225",
+  "dual_name": "ecxibots//cipherbots",
+  "mo": "THIRE-CONTROLLER-360",
+  "substrate": "https://github.com/energycapitalx0/_non_collabs2",
+  "class": "CORE_KNOWLEDGE_RUNTIME",
+  "stacks": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "osint_classes": [
+    "ecxi-osint-intel-intake",
+    "ecxi-osint-tech-dash",
+    "ecxi-osint-bugbounty-ledgers"
+  ],
+  "cap_suppress": true,
+  "hud_gateway_code": "LIVE",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

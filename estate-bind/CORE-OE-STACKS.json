@@ -1,0 +1,157 @@
+{
+  "object": "NON-COLLABS2-REPO-CORE-OE-STACKS",
+  "ts": "2026-12-25T15:02:34Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225",
+  "substrate_repo": "https://github.com/energycapitalx0/_non_collabs2",
+  "substrate_local": "/opt/data/github-energycapitalx0/_non_collabs2",
+  "substrate_role": "non_collabs2 knowledge plane \u2014 PentestingEverything fork substrate: 23 security domains (OSINT, A2A Security Assessment, API/Web/Cloud/\u2026) as operator knowledge bind for ECXIOSX CORE OE; not a runtime compose host",
+  "substrate_head_at_wire": "2e7240f079a5a25366d101ff0dba33dc7944119e",
+  "sibling_substrates": [
+    "https://github.com/energycapitalx0/ecxiosx",
+    "https://github.com/energycapitalx0/ecxiosk",
+    "https://github.com/energycapitalx0/ecxi-runbooks",
+    "https://github.com/energycapitalx0/glm",
+    "https://github.com/energycapitalx0/ecxi-howto"
+  ],
+  "ecxibot_repo_local": "/opt/data/github-energycapitalx0/ECXIBOT",
+  "prior_planes": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSX-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSK-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-RUNBOOKS-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-HOWTO-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225"
+  ],
+  "law": "additive only \u2014 wire into _non_collabs2 estate-bind + oe/core + doctrine/ECXIOSX/CORE-OE; do NOT mutate upstream pentest domain trees (OSINT/, Web Application Pentesting/, A2A Security Assessment/, Cloud Pentesting/, \u2026), src/, static/, action.sh, or LICENSE",
+  "upstream_domains": [
+    "A2A Security Assessment",
+    "API Pentesting",
+    "Active Directory Pentesting",
+    "BlockChain Pentesting",
+    "CI-CD Pentesting",
+    "Cloud Pentesting",
+    "Configuration Review",
+    "Container & Kubernetes  Assessment",
+    "DevSecOps",
+    "Firewall Penetration",
+    "Forensic",
+    "Infrastucture Security",
+    "IoT Pentesting",
+    "LLM Security Assessment",
+    "MCP Security Assessment",
+    "Mobile Pentesting",
+    "Network Pentesting",
+    "OSINT",
+    "Phishing Assessment",
+    "Secure Code Review",
+    "Thick Client Pentesting",
+    "Threat Modeling",
+    "Web Application Pentesting",
+    "Wi-Fi Pentesting",
+    "scripts"
+  ],
+  "upstream_domain_n": 25,
+  "knowledge_bind": {
+    "osint_dir": "OSINT",
+    "a2a_dir": "A2A Security Assessment",
+    "osint_classes_of_record": [
+      "ecxi-osint-intel-intake",
+      "ecxi-osint-tech-dash",
+      "ecxi-osint-bugbounty-ledgers"
+    ],
+    "dualuse_a2a": true,
+    "cap_suppress": true,
+    "hud_gateway_code": "LIVE",
+    "note": "knowledge paths referenced only \u2014 bodies stay upstream of record"
+  },
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "oe_class": "CORE",
+      "compose_project": "traefik",
+      "workdir": "/docker/traefik",
+      "compose_file": "/docker/traefik/docker-compose.yml",
+      "containers": [
+        "traefik-traefik-1"
+      ],
+      "non_collabs2_surface": "edge_knowledge_bind",
+      "ecxibot_surface": "runtime_edge"
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "oe_class": "CORE",
+      "compose_project": "authentik-lqhe",
+      "workdir": "/docker/authentik-lqhe",
+      "compose_file": "/docker/authentik-lqhe/docker-compose.yml",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ],
+      "non_collabs2_surface": "identity_knowledge_bind",
+      "ecxibot_surface": "runtime_identity"
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "oe_class": "CORE",
+      "compose_project": "globexdata-appstack",
+      "workdir": "/srv/globexdata-appstack",
+      "compose_file": "/srv/globexdata-appstack/docker-compose.yml",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ],
+      "non_collabs2_surface": "content_knowledge_bind",
+      "ecxibot_surface": "runtime_content"
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "oe_class": "CORE",
+      "compose_project": "perplexica-xlet",
+      "workdir": "/docker/perplexica-xlet",
+      "compose_file": "/docker/perplexica-xlet/docker-compose.yml",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "non_collabs2_surface": "research_knowledge_bind",
+      "ecxibot_surface": "runtime_research"
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "live_probe": {
+    "host": "bigbro",
+    "up": {
+      "traefik": true,
+      "authentik-lqhe": true,
+      "globexdata-appstack": true,
+      "perplexica-xlet": true
+    },
+    "all_core_up": true,
+    "n_ps": 50
+  },
+  "stage": "S7i",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

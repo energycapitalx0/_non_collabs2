@@ -1,0 +1,40 @@
+{
+  "object": "NON-COLLABS2-DOMAIN-INDEX",
+  "ts": "2026-12-25T15:02:34Z",
+  "n": 25,
+  "domains": [
+    "A2A Security Assessment",
+    "API Pentesting",
+    "Active Directory Pentesting",
+    "BlockChain Pentesting",
+    "CI-CD Pentesting",
+    "Cloud Pentesting",
+    "Configuration Review",
+    "Container & Kubernetes  Assessment",
+    "DevSecOps",
+    "Firewall Penetration",
+    "Forensic",
+    "Infrastucture Security",
+    "IoT Pentesting",
+    "LLM Security Assessment",
+    "MCP Security Assessment",
+    "Mobile Pentesting",
+    "Network Pentesting",
+    "OSINT",
+    "Phishing Assessment",
+    "Secure Code Review",
+    "Thick Client Pentesting",
+    "Threat Modeling",
+    "Web Application Pentesting",
+    "Wi-Fi Pentesting",
+    "scripts"
+  ],
+  "core_oe_relevant": {
+    "OSINT": "binds to ecxi-osint-* classes (lawful)",
+    "A2A Security Assessment": "binds to DUALUSE A2A automation observe path",
+    "LLM Security Assessment": "binds to research/perplexica CORE surface doctrine",
+    "MCP Security Assessment": "binds to agent tool-surface doctrine"
+  },
+  "law": "index only \u2014 no upstream body copy into plane",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

@@ -1,0 +1,17 @@
+# ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225 — marker overlay only (no upstream mutate)
+name: non-collabs2-core-oe-bind
+x-ecxiosx:
+  role: substrate_core_oe_bind
+  substrate: _non_collabs2
+  stage: S7i
+services:
+  non-collabs2-core-oe-marker:
+    image: alpine:3.22
+    container_name: non-collabs2-core-oe-marker
+    restart: "no"
+    network_mode: host
+    labels:
+      ecxi.oe.core: "true"
+      ecxi.oe.substrate: non-collabs2
+      ecxi.series: "ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225"
+    command: ["/bin/sh","-c","echo NON_COLLABS2_CORE_OE; sleep 1"]
